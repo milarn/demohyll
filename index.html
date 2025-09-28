@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hylland AS - Bygger fremtidens infrastruktur</title>
+    <meta name="description" content="Hylland AS - Pålitelig entreprenør innen vei, vann, miljø og infrastruktur siden 1988. Vi bygger fremtidens Norge.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="animations.css">
+    
+    <style>
+        :root {
+            --hylland-blue: #005A9C;
+            --hylland-dark-blue: #003D6B;
+            --hylland-light-blue: #E6F2FF;
+            --concrete-gray: #E0E0E0;
+            --steel-gray: #4A4A4A;
+            --asphalt: #2C2C2C;
+            --safety-orange: #FF6B35;
+            --earth-brown: #8B6F47;
+            --fresh-white: #FFFFFF;
+            --light-gray: #F8F8F8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--asphalt);
+            background-color: var(--fresh-white);
+            overflow-x: hidden;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Geometric Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--fresh-white);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--concrete-gray);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            height: 50px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--steel-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--hylland-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--hylland-blue);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .contact-btn {
+            background: var(--hylland-blue);
+            color: var(--fresh-white);
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--hylland-blue);
+        }
+
+        .contact-btn:hover {
+            background: transparent;
+            color: var(--hylland-blue);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--steel-gray);
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section - Minimalist Industrial */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--fresh-white) 100%);
+            overflow: hidden;
+        }
+
+        /* Construction Grid Background Pattern */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                linear-gradient(var(--hylland-blue) 1px, transparent 1px),
+                linear-gradient(90deg, var(--hylland-blue) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--asphalt);
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--hylland-blue);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--steel-gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--hylland-blue);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--steel-gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Industrial Visual */
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .construction-element {
+            position: absolute;
+            background: var(--hylland-blue);
+            border-radius: 4px;
+        }
+
+        .beam-1 {
+            width: 300px;
+            height: 20px;
+            transform: rotate(-30deg);
+            top: 20%;
+            right: 10%;
+            opacity: 0.8;
+        }
+
+        .beam-2 {
+            width: 250px;
+            height: 20px;
+            transform: rotate(45deg);
+            bottom: 30%;
+            left: 20%;
+            opacity: 0.6;
+        }
+
+        .beam-3 {
+            width: 200px;
+            height: 15px;
+            transform: rotate(15deg);
+            top: 50%;
+            right: 30%;
+            opacity: 0.7;
+        }
+
+        .hero-image {
+            width: 80%;
+            height: 400px;
+            background: url('bilder/hero-konstruksjon.jpg') center/cover;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Services Grid - Card Design */
+        .services {
+            padding: 5rem 0;
+            background: var(--fresh-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--asphalt);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--steel-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--fresh-white);
+            border: 1px solid var(--concrete-gray);
+            border-radius: 8px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--hylland-blue);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--hylland-light-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--hylland-blue);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--asphalt);
+        }
+
+        .service-card p {
+            color: var(--steel-gray);
+            line-height: 1.6;
+        }
+
+        /* About Section - Timeline Design */
+        .about {
+            padding: 5rem 0;
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--asphalt);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--steel-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--hylland-blue);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--hylland-blue);
+            border: 3px solid var(--light-gray);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--hylland-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--steel-gray);
+        }
+
+        /* Projects Showcase */
+        .projects {
+            padding: 5rem 0;
+            background: var(--fresh-white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            group: true;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 2rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-overlay h3 {
+            color: var(--fresh-white);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-overlay p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 5rem 0;
+            background: var(--hylland-blue);
+            color: var(--fresh-white);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-primary {
+            background: var(--fresh-white);
+            color: var(--hylland-blue);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--fresh-white);
+            border: 2px solid var(--fresh-white);
+        }
+
+        .cta-secondary:hover {
+            background: var(--fresh-white);
+            color: var(--hylland-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--asphalt);
+            color: var(--fresh-white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--fresh-white);
+            opacity: 0.8;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: var(--fresh-white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="#" class="logo">
+                    <img src="bilder/hylland-logo.png" alt="Hylland AS">
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hjem" class="nav-link active">Hjem</a></li>
+                    <li><a href="#tjenester" class="nav-link">Tjenester</a></li>
+                    <li><a href="#om-oss" class="nav-link">Om oss</a></li>
+                    <li><a href="#prosjekter" class="nav-link">Prosjekter</a></li>
+                    <li><a href="#kontakt" class="contact-btn">Kontakt oss</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hjem">
+        <div class="grid-pattern"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Vi bygger <span class="highlight">fremtidens</span><br>infrastruktur</h1>
+                    <p class="hero-subtitle">
+                        Siden 1988 har Hylland AS vært en pålitelig partner for 
+                        infrastrukturprosjekter over hele Norge. Med solid fagkunnskap 
+                        og moderne utstyr leverer vi kvalitet som varer.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">35+</div>
+                            <div class="stat-label">års erfaring</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">prosjekter</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">kvalitet</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="construction-element beam-1"></div>
+                    <div class="construction-element beam-2"></div>
+                    <div class="construction-element beam-3"></div>
+                    <div class="hero-image"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="tjenester">
+        <div class="container">
+            <div class="section-header">
+                <h2>Våre tjenester</h2>
+                <p>Vi leverer komplette løsninger innen infrastruktur og anleggsarbeid</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3>Vei, vann og avløp</h3>
+                    <p>Komplett infrastruktur med fokus på kvalitet og holdbarhet. Vi bygger veier og vannsystemer som møter morgendagens behov.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Fjellsikring og sprengning</h3>
+                    <p>Sikker og effektiv fjellsikring med moderne metoder. Vi har spesialkompetanse på krevende fjellarbeider.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Betongkonstruksjon</h3>
+                    <p>Solide betongarbeider utført av erfarne fagfolk. Fra fundamenter til komplekse konstruksjoner.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Miljø</h3>
+                    <p>Miljøkartlegging, sanering og håndtering av forurensede masser. Vi tar miljøansvar på alvor.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3>Grunnarbeider</h3>
+                    <p>Profesjonelle grunnarbeider for alle typer prosjekter. Vi legger grunnlaget for suksess.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3>Knuseverk</h3>
+                    <p>Moderne knuseverk for resirkulering av asfalt, betong og stein. Bærekraftige løsninger for fremtiden.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="om-oss">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>35 års erfaring med kvalitet i fokus</h2>
+                    <p>
+                        Hylland AS har siden 1988 vært en pålitelig leverandør av 
+                        anleggstjenester. Vår styrke ligger i kombinasjonen av solid 
+                        fagkunnskap, moderne utstyr og dedikerte medarbeidere.
+                    </p>
+                    <p>
+                        Vi har bygget vårt omdømme på kvalitet, pålitelighet og evnen 
+                        til å levere komplekse prosjekter til avtalt tid. Med over 35 
+                        års erfaring kjenner vi bransjen og vet hva som skal til for 
+                        å lykkes.
+                    </p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1988</div>
+                        <div class="timeline-text">Hylland AS etableres</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1995</div>
+                        <div class="timeline-text">Utvider med fjellsikring</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2005</div>
+                        <div class="timeline-text">Satser på miljøtjenester</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-text">Modernisering av maskinpark</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-text">Ledende entreprenør i regionen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="prosjekter">
+        <div class="container">
+            <div class="section-header">
+                <h2>Våre prosjekter</h2>
+                <p>Et utvalg av prosjekter vi har gjennomført med suksess</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="bilder/prosjekt-vei.jpg" alt="Veiprosjekt">
+                    <div class="project-overlay">
+                        <h3>E39 Utbygging</h3>
+                        <p>Omfattende veiutbygging med fjellsikring</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <img src="bilder/prosjekt-vann.jpg" alt="VA-anlegg">
+                    <div class="project-overlay">
+                        <h3>Kommunalt VA-anlegg</h3>
+                        <p>Moderne vann- og avløpsløsninger</p>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <img src="bilder/prosjekt-miljo.jpg" alt="Miljøprosjekt">
+                    <div class="project-overlay">
+                        <h3>Miljøsanering Industriområde</h3>
+                        <p>Omfattende opprydding av forurenset grunn</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="kontakt">
+        <div class="container">
+            <h2>La oss bygge fremtiden sammen</h2>
+            <p>Har du et prosjekt? Vi hjelper deg fra idé til ferdig resultat.</p>
+            <div class="cta-buttons">
+                <a href="tel:94017200" class="cta-btn cta-primary">Ring oss: 940 17 200</a>
+                <a href="mailto:kontor@hyllandas.no" class="cta-btn cta-secondary">Send e-post</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Hylland AS</h3>
+                    <p>Pålitelig entreprenør innen vei, vann, miljø og infrastruktur siden 1988.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Tjenester</h4>
+                    <ul class="footer-links">
+                        <li><a href="#tjenester">Vei, vann og avløp</a></li>
+                        <li><a href="#tjenester">Fjellsikring</a></li>
+                        <li><a href="#tjenester">Betongkonstruksjon</a></li>
+                        <li><a href="#tjenester">Miljø</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Selskapet</h4>
+                    <ul class="footer-links">
+                        <li><a href="#om-oss">Om oss</a></li>
+                        <li><a href="#prosjekter">Prosjekter</a></li>
+                        <li><a href="#">HMS</a></li>
+                        <li><a href="#">Karriere</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <ul class="footer-links">
+                        <li>Leirvikflaten 31</li>
+                        <li>5179 Godvik</li>
+                        <li><a href="tel:94017200">940 17 200</a></li>
+                        <li><a href="mailto:kontor@hyllandas.no">kontor@hyllandas.no</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hylland AS. Alle rettigheter reservert.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.service-card, .project-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+    <script src="interactions.js"></script>
+</body>
+</html>

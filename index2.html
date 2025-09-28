@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="nb-NO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hylland AS - Bygger fremtidens infrastruktur</title>
+    <meta name="description" content="Hylland AS - Pålitelig entreprenør innen vei, vann, miljø og infrastruktur siden 1988. Vi bygger fremtidens Norge.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="modern-effects.css">
+    
+    <style>
+        :root {
+            --hylland-blue: #005A9C;
+            --hylland-dark-blue: #003D6B;
+            --hylland-light-blue: #E6F2FF;
+            --hylland-accent: #1E90FF;
+            --concrete-gray: #E0E0E0;
+            --steel-gray: #4A4A4A;
+            --asphalt: #2C2C2C;
+            --safety-orange: #FF6B35;
+            --earth-brown: #8B6F47;
+            --fresh-white: #FFFFFF;
+            --light-gray: #F8F8F8;
+            --shadow-color: rgba(0, 90, 156, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--asphalt);
+            background-color: var(--fresh-white);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--hylland-blue);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--hylland-dark-blue);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern Glassmorphism Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(0, 90, 156, 0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 30px var(--shadow-color);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--steel-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--hylland-blue), var(--hylland-accent));
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--hylland-blue);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, var(--hylland-blue), var(--hylland-accent));
+            color: var(--fresh-white);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--shadow-color);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            position: relative;
+            width: 30px;
+            height: 30px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--steel-gray);
+            margin: 5px 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mobile-menu-btn span:nth-child(1) {
+            top: 6px;
+        }
+
+        .mobile-menu-btn span:nth-child(2) {
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .mobile-menu-btn span:nth-child(3) {
+            bottom: 6px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: translateX(-50%) rotate(45deg);
+            top: 50%;
+            margin-top: -1.5px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: translateX(-50%) rotate(-45deg);
+            bottom: 50%;
+            margin-bottom: -1.5px;
+        }
+
+        /* Hero Section - Modern Industrial with E39 Background */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 90, 156, 0.9), rgba(0, 61, 107, 0.85)), 
+                        url('bilder/bakgrunn.png') center/cover;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        /* Modern Geometric Shapes */
+        .geometric-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(45deg, var(--hylland-accent), transparent);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            top: -200px;
+            right: -100px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--fresh-white);
+            clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+            bottom: -150px;
+            left: -50px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--fresh-white);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--fresh-white);
+            color: var(--hylland-blue);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--fresh-white);
+            border: 2px solid var(--fresh-white);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Modern Stats Grid */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--fresh-white), var(--hylland-light-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modern Services Section */
+        .services {
+            padding: 6rem 0;
+            background: var(--light-gray);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--hylland-light-blue);
+            color: var(--hylland-blue);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--asphalt);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--steel-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Modern Service Cards with Diagonal Cut */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--fresh-white);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow-color);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--hylland-blue), var(--hylland-accent));
+            transform: translate(50%, -50%);
+            border-radius: 50%;
+            opacity: 0.1;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: translate(30%, -30%) scale(1.5);
+            opacity: 0.2;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+
+        .service-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--hylland-light-blue), rgba(30, 144, 255, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon-wrapper {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: var(--hylland-blue);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--asphalt);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--steel-gray);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            color: var(--hylland-blue);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: 1rem;
+        }
+
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Modern About Section with Angled Divider */
+        .about {
+            padding: 8rem 0 10rem;
+            background: var(--fresh-white);
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--light-gray);
+            transform: skewY(-2deg);
+            z-index: -1;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--asphalt);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .about-content h2 span {
+            color: var(--hylland-blue);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--steel-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Modern Timeline with Cards */
+        .timeline-container {
+            position: relative;
+            padding: 2rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--hylland-blue), var(--hylland-accent));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: var(--light-gray);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            width: 45%;
+            position: relative;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--hylland-blue);
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 0 5px var(--fresh-white);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--hylland-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--steel-gray);
+        }
+
+        /* Modern Projects Section */
+        .projects {
+            padding: 6rem 0;
+            background: var(--light-gray);
+            position: relative;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            position: relative;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px var(--shadow-color);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 61, 107, 0.9), transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        .project-overlay h3 {
+            color: var(--fresh-white);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .project-overlay p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--fresh-white);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Modern CTA Section */
+        .cta {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--hylland-blue), var(--hylland-dark-blue));
+            color: var(--fresh-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Modern Footer */
+        .footer {
+            background: var(--asphalt);
+            color: var(--fresh-white);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--hylland-blue), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand img {
+            height: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--hylland-blue);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--fresh-white);
+            opacity: 0.7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            padding-left: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 20px 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                margin-top: 70px;
+            }
+
+            .hero-content {
+                padding: 0 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .stat-card {
+                padding: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-section h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--fresh-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-icon {
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--light-gray);
+            border-top: 4px solid var(--hylland-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-icon"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="#" class="logo">
+                    <img src="bilder/Hylland-AS-Logo_RAL5010-med-firkant.jpg" alt="Hylland AS">
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hjem" class="nav-link active">Hjem</a></li>
+                    <li><a href="#tjenester" class="nav-link">Tjenester</a></li>
+                    <li><a href="#om-oss" class="nav-link">Om oss</a></li>
+                    <li><a href="#prosjekter" class="nav-link">Prosjekter</a></li>
+                    <li><a href="#kontakt" class="contact-btn">Kontakt oss</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hjem">
+        <div class="geometric-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-check-circle"></i> Siden 1988
+                </div>
+                
+                <h1 class="hero-title">
+                    Bygger fremtidens<br>
+                    <span style="color: var(--hylland-light-blue);">infrastruktur</span>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Vi er Norges mest pålitelige entreprenør innen vei, vann, miljø 
+                    og infrastruktur. Med over 35 års erfaring leverer vi kvalitet 
+                    som varer generasjoner.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#tjenester" class="btn btn-primary">
+                        Se våre tjenester <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#kontakt" class="btn btn-secondary">
+                        Kontakt oss <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-card reveal">
+                        <div class="stat-number" data-target="35">0</div>
+                        <div class="stat-label">År med erfaring</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Fullførte prosjekter</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-label">% Fornøyde kunder</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="tjenester">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Våre tjenester</span>
+                <h2>Ekspertise som bygger Norge</h2>
+                <p>Fra grunnleggende infrastruktur til komplekse miljøprosjekter</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-road service-icon"></i>
+                    </div>
+                    <h3>Vei, vann og avløp</h3>
+                    <p>Komplett infrastruktur for moderne samfunn. Vi bygger veier som varer og vannsystemer som sikrer fremtidens behov.</p>
+                    <a href="#" class="service-link">Les mer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-mountain service-icon"></i>
+                    </div>
+                    <h3>Fjellsikring og sprengning</h3>
+                    <p>Trygg og effektiv fjellsikring med moderne sprengingsteknikker. Vi skaper sikre veier gjennom Norges tøffe terreng.</p>
+                    <a href="#" class="service-link">Les mer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-building service-icon"></i>
+                    </div>
+                    <h3>Betongkonstruksjon</h3>
+                    <p>Solid betongarbeid med 20 års erfaring. Fra fundamenter til broer - vi bygger konstruksjoner som tåler tidens tann.</p>
+                    <a href="#" class="service-link">Les mer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-leaf service-icon"></i>
+                    </div>
+                    <h3>Miljø og sanering</h3>
+                    <p>Bærekraftige løsninger for en grønnere fremtid. Miljøkartlegging, sanering og gjenvinning av forurensede masser.</p>
+                    <a href="#" class="service-link">Les mer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-hard-hat service-icon"></i>
+                    </div>
+                    <h3>Grunnarbeider</h3>
+                    <p>Solid fundament for alle typer prosjekter. Graving, planering og grunnstabilisering med moderne maskinpark.</p>
+                    <a href="#" class="service-link">Les mer <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="service-card reveal">
+                    <div class="service-icon-wrapper">
+                        <i class="fas fa-cogs service-icon"></i>
+                    </div>
+                    <h3>Knuseverk</h3>
+                    <p>Effektiv gjenvinning av byggematerialer. To moderne knuseverk for asfalt, betong og steinknusing.</p>
+                    <a href="#" class="service-link">Les mer <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="om-oss">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content reveal">
+                    <span class="section-tag">Om Hylland AS</span>
+                    <h2><span>35 år</span> med kvalitet og pålitelighet</h2>
+                    <p>
+                        Siden 1988 har Hylland AS vært en pålitelig partner for 
+                        infrastrukturprosjekter i Norge. Vi har bygget opp et solid 
+                        omdømme basert på fagkunnskap, kvalitet og kundetilfredshet.
+                    </p>
+                    <p>
+                        Vår styrke ligger i kombinasjonen av erfarne fagfolk, moderne 
+                        utstyr og en kultur som setter kvalitet og sikkerhet først. 
+                        Vi er stolte av å være en del av Norges infrastrukturutvikling.
+                    </p>
+                    <a href="#kontakt" class="btn btn-primary">
+                        Kontakt oss <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1988</div>
+                            <div class="timeline-text">Hylland AS etableres med fokus på kvalitet</div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">1995</div>
+                            <div class="timeline-text">Utvider til fjellsikring og sprengning</div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2005</div>
+                            <div class="timeline-text">Introduserer miljøtjenester</div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2015</div>
+                            <div class="timeline-text">Modernisering av maskinpark</div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                    
+                    <div class="timeline-item reveal">
+                        <div class="timeline-content">
+                            <div class="timeline-year">2024</div>
+                            <div class="timeline-text">Ledende aktør med fokus på innovasjon</div>
+                        </div>
+                        <div class="timeline-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="prosjekter">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Våre prosjekter</span>
+                <h2>Prosjekter som bygger fremtiden</h2>
+                <p>Se hvordan vi har bidratt til å bygge infrastrukturen Norge trenger</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <img src="bilder/kommunaltVA.jpg" alt="E39 Utbygging">
+                    <div class="project-overlay">
+                        <div class="project-tag">Vei</div>
+                        <div class="project-tag">Fjellsikring</div>
+                        <h3>E39 Utbygging</h3>
+                        <p>Omfattende veiutbygging med fokus på sikkerhet og miljø. Inkluderer fjellsikring og moderne drenering.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card reveal">
+                    <img src="bilder/sanering.jpg" alt="Kommunalt VA-anlegg">
+                    <div class="project-overlay">
+                        <div class="project-tag">Vann</div>
+                        <div class="project-tag">Avløp</div>
+                        <h3>Kommunalt VA-anlegg</h3>
+                        <p>Moderne vann- og avløpsanlegg for fremtidens behov. Bærekraftige løsninger med lang levetid.</p>
+                    </div>
+                </div>
+                
+                <div class="project-card reveal">
+                    <img src="bilder/bakgrunn.png" alt="Miljøsanering">
+                    <div class="project-overlay">
+                        <div class="project-tag">Miljø</div>
+                        <div class="project-tag">Sanering</div>
+                        <h3>Miljøsanering</h3>
+                        <p>Omfattende sanering av forurenset grunn med moderne teknikker og miljøvennlige løsninger.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="kontakt">
+        <div class="container">
+            <div class="cta-content">
+                <h2>La oss bygge sammen</h2>
+                <p>Har du et prosjekt som trenger ekspertise? Ta kontakt for en uforpliktende samtale.</p>
+                <div class="cta-buttons">
+                    <a href="tel:94017200" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Ring oss: 940 17 200
+                    </a>
+                    <a href="mailto:kontor@hyllandas.no" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Send e-post
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="bilder/Hylland-logo-kvit.png" alt="Hylland AS">
+                    <p>Pålitelig entreprenør innen vei, vann, miljø og infrastruktur. Vi bygger fremtidens Norge med kvalitet og kompetanse.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Tjenester</h4>
+                    <ul class="footer-links">
+                        <li><a href="#tjenester">Vei, vann og avløp</a></li>
+                        <li><a href="#tjenester">Fjellsikring</a></li>
+                        <li><a href="#tjenester">Betongkonstruksjon</a></li>
+                        <li><a href="#tjenester">Miljø</a></li>
+                        <li><a href="#tjenester">Grunnarbeider</a></li>
+                        <li><a href="#tjenester">Knuseverk</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Selskapet</h4>
+                    <ul class="footer-links">
+                        <li><a href="#om-oss">Om oss</a></li>
+                        <li><a href="#prosjekter">Prosjekter</a></li>
+                        <li><a href="#">HMS og kvalitet</a></li>
+                        <li><a href="#">Åpenhetsloven</a></li>
+                        <li><a href="#">Karriere</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <ul class="footer-links">
+                        <li>Leirvikflaten 31</li>
+                        <li>5179 Godvik</li>
+                        <li><a href="tel:94017200">940 17 200</a></li>
+                        <li><a href="mailto:kontor@hyllandas.no">kontor@hyllandas.no</a></li>
+                        <li>Man-tor: 07:00-15:30</li>
+                        <li>Fredag: 07:00-14:00</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hylland AS. Alle rettigheter reservert.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 500);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 100;
+                    const elementPosition = target.offsetTop;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.classList.remove('active');
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').slice(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Number counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        if (current < target) {
+                            current += increment;
+                            counter.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+                    
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { 
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        reveals.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+        // Parallax effect for shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.shape');
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.2);
+                shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+    </script>
+    <script src="modern-interactions.js"></script>
+</body>
+</html>

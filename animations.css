@@ -1,0 +1,144 @@
+/* Extra animations and effects for Hylland AS */
+
+/* Subtle entrance animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hero animations */
+.hero-text h1 {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-subtitle {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero-stats {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* Animated construction beams */
+@keyframes floatBeam {
+    0%, 100% {
+        transform: rotate(var(--rotation)) translateY(0);
+    }
+    50% {
+        transform: rotate(var(--rotation)) translateY(-10px);
+    }
+}
+
+.beam-1 {
+    --rotation: -30deg;
+    animation: floatBeam 6s ease-in-out infinite;
+}
+
+.beam-2 {
+    --rotation: 45deg;
+    animation: floatBeam 8s ease-in-out infinite 1s;
+}
+
+.beam-3 {
+    --rotation: 15deg;
+    animation: floatBeam 7s ease-in-out infinite 2s;
+}
+
+/* Number counter animation */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-number {
+    animation: countUp 1s ease-out;
+}
+
+/* Service card stagger animation */
+.service-card {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+.service-card:nth-child(5) { animation-delay: 0.5s; }
+.service-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Timeline animation */
+@keyframes timelineGrow {
+    from {
+        height: 0;
+    }
+    to {
+        height: 100%;
+    }
+}
+
+.timeline::before {
+    animation: timelineGrow 1.5s ease-out;
+}
+
+/* Loading animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Smooth hover transitions */
+* {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    /* Disable complex animations on mobile */
+    .beam-1, .beam-2, .beam-3 {
+        animation: none;
+    }
+    
+    /* Simpler mobile animations */
+    .service-card {
+        animation: fadeInUp 0.4s ease-out forwards;
+    }
+}
